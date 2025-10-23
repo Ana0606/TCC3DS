@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mapa com Marcações</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
+  integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
+  crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"
+  integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
+  crossorigin=""></script>
+
+  <style>
+    #map {
+      height: 300px;
+      width: 50%;
+    }
+
+    .legenda {
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .circulo {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+
+    .turismo { background-color: red; }
+    .restaurante { background-color: green; }
+    .hotelaria { background-color: yellow; }
+  </style>
+</head>
+<body>
+
+<h3>Mapa TCC</h3>
+<div id="map"></div>
+
+<script>
+
+  var map = L.map('map').setView([-25.5225 , -48.5225], 13);
+  
+  // Localização atual do usuário
+if (navigator.geolocation) {
+  navigator.geolocation.getCurrentPosition(function(position) {
+    var lat = position.coords.latitude;
+    var lng = position.coords.longitude;
+
+    var iconeUsuario = L.icon({
+      iconUrl: 'usuario.png', // substitua por um ícone personalizado se quiser
+      iconSize: [40, 40],
+      iconAnchor: [20, 40],
+      popupAnchor: [0, -40]
+    });
+
+    L.marker([lat, lng], { icon: iconeUsuario })
+      .addTo(map)
+      .bindPopup("<b>Sua localização</b>")
+      .openPopup();
+
+    // Opcional: centralizar o mapa na sua posição
+    map.setView([lat, lng], 14);
+  }, function(error) {
+    console.error("Erro ao obter localização:", error.message);
+  });
+} else {
+  alert("Geolocalização não é suportada neste navegador.");
+}
+
+
+  // mapa base
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  }).addTo(map);
+
+  //PONTOS TURÍSTICOS ****************
+
+  // Marcações rocio
+  var iconeRocio = L.icon({
+    iconUrl: 'igreja.png', // icone
+    iconSize: [50, 50], // tamanho: largura, altura
+    iconAnchor: [16, 32], // ponto do ícone
+    popupAnchor: [0, -32] // posição popup
+});
+
+  var rocio = [
+    {nome: "Santuário Estadual Nossa Senhora do Rocio", lat: -25.5065, lng: -48.5311},
+]
+
+  rocio.forEach(function(local) {
+  L.marker([local.lat, local.lng], { icon: iconeRocio })
+   .addTo(map)
+   .bindPopup(`<b>${local.nome}</b>`);
+});
+
+
+
+  // Marcações porto
+  var iconePorto = L.icon({
+    iconUrl: 'mar.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var porto = [
+    {nome: "Porto", lat: -25.5027, lng: -48.5196},
+]
+
+  porto.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconePorto })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações cecy
+  var iconeCecy = L.icon({
+    iconUrl: 'museu.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var cecy = [
+    {nome: "Casa Cecy", lat: -25.5210, lng: -48.5068},
+]
+
+  cecy.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeCecy })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+ // Marcações fonte
+ var iconeFonte= L.icon({
+    iconUrl: 'museu.png', 
+    iconSize: [50, 50],
+    iconAnchor: [16, 32],
+    popupAnchor: [0, -32] 
+});
+
+  var fonte = [
+    {nome: "Fonte Velha", lat: -25.5237, lng: -48.5111},
+]
+
+  fonte.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeFonte })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações benedito
+  var iconeBenedito = L.icon({
+    iconUrl: 'igreja.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var benedito = [
+    {nome: "Igreja de São Benedito", lat: -25.5230, lng: -48.5109},
+]
+
+  benedito.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeBenedito })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações mercado_cafe
+  var iconeCafe = L.icon({
+    iconUrl: 'mercado.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var mercado_cafe = [
+    {nome: "Mercado Municipal do Café", lat: -25.5209, lng: -48.5063},
+]
+
+  mercado_cafe.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeCafe })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações mercado_peixe
+  var iconePeixe = L.icon({
+    iconUrl: 'mercado.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32]
+});
+
+  var mercado_peixe = [
+    {nome: "Mercado do Peixe", lat: -25.5225, lng: -48.5068},
+]
+
+  mercado_peixe.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconePeixe })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações museu
+  var iconeMuseu = L.icon({
+    iconUrl: 'museu.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+  
+  var museu = [
+    {nome: "Museu de Arqueologia e Etnologia da UFPR", lat: -25.5215, lng: -48.5071},
+]
+
+  museu.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeMuseu })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações rosario
+  var iconeRosario = L.icon({
+    iconUrl: 'igreja.png', 
+    iconSize: [50, 50],
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var rosario = [
+    {nome: "Catedral Nossa Senhora do Rosário", lat: -25.5213, lng: -48.5088},
+]
+
+  rosario.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeRosario })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações instituto
+  var iconeInstituto = L.icon({
+    iconUrl: 'museu.png',
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var instituto = [
+    {nome: "Instituto Histórico Geográfico de Paranaguá", lat: -25.5218, lng: -48.5073},
+]
+
+  instituto.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeInstituto})
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações ordem
+  var iconeOrdem = L.icon({
+    iconUrl: 'igreja.png', 
+    iconSize: [50, 50],
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var ordem = [
+    {nome: "Paróquia São Francisco das Chagas", lat: -25.5190, lng: -48.5047},
+]
+
+  ordem.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeOrdem })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações artesanato
+  var iconeArtesanato = L.icon({
+    iconUrl: 'mercado.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var artesanato = [
+    {nome: "Mercado do Artesanato Leônidas Pereira da Silva", lat: -25.5213, lng: -48.5063},
+]
+
+  artesanato.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeArtesanato })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+   // Marcações alfandega
+  var iconeAlfandega = L.icon({
+    iconUrl: 'museu.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var alfandega = [
+    {nome: "Antiga Alfândega de Paranaguá", lat: -25.5053, lng: -48.5173},
+]
+
+  alfandega.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeAlfandega})
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações estacao
+  var iconeEstacao = L.icon({
+    iconUrl: 'museu.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var estacao = [
+    {nome: "Estação Ferroviária de Paranaguá", lat: -25.5166, lng: -48.5065},
+]
+
+  estacao.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeEstacao })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+ 
+
+
+  // Marcações visconde
+  var iconeVisconde = L.icon({
+    iconUrl: 'museu.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var visconde = [
+    {nome: "Palácio Visconde de Nácar", lat: -25.5172, lng: -48.5037},
+]
+
+  visconde.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeVisconde })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+   
+
+
+  // Marcações palacio_cafe
+  var iconePalacio_cafe = L.icon({
+    iconUrl: 'museu.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var palacio_cafe = [
+    {nome: "Palácio do Café", lat: -25.5176, lng: -48.5061},
+]
+
+  palacio_cafe.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconePalacio_cafe })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+  // Marcações teatro
+  var iconeTeatro = L.icon({
+    iconUrl: 'museu.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var teatro = [
+    {nome: "Teatro Municipal Rachel Costa", lat: -25.5184, lng: -48.5037},
+]
+
+  teatro.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeTeatro })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+ 
+
+  // Marcações aquario
+  var iconeAquario = L.icon({
+    iconUrl: 'museu.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var aquario = [
+    {nome: "Aquário Marinho de Paranaguá", lat: -25.5229, lng: -48.5064},
+]
+
+  aquario.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeAquario })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+  // Marcações mercado_municipal
+  var iconeMercado_muni = L.icon({
+    iconUrl: 'mercado.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var mercado_municipal = [
+    {nome: "Mercado Municipal de Paranaguá Nilton Abel de Lima", lat: -25.5242, lng: -48.5070},
+]
+
+  mercado_municipal.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeMercado_muni })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+  // Marcações valadares
+  var iconeValadares = L.icon({
+    iconUrl: 'mar.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var valadares = [
+    {nome: "Ilha dos Valadares", lat: -25.5261, lng: -48.5046},
+]
+
+  valadares.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeValadares })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações mathias
+  var iconeMathias = L.icon({
+    iconUrl: 'museu.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var mathias = [
+    {nome: "Palácio Mathias Böhn", lat: -25.5200, lng: -48.5050},
+]
+
+  mathias.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeMathias })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações aero
+  var iconeAero = L.icon({
+    iconUrl: 'bicicleta.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var aero = [
+    {nome: "Aeroparque", lat: -25.5347, lng: -48.5259},
+]
+
+  aero.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeAero })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+  // Marcações aeroporto
+  var iconeAeroporto = L.icon({
+    iconUrl: 'aeroporto.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+  
+  var aeroporto = [
+    {nome: "Aeroporto Santos Dumont Paranaguá P.R.", lat: -25.5374, lng: -48.5293},
+]
+
+  aeroporto.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeAeroporto })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+  // Marcações cotinga
+  var iconeCotinga = L.icon({
+    iconUrl: 'mar.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var cotinga = [
+    {nome: "Ilha da Cotinga", lat: -25.5267, lng: -48.4561},
+]
+
+  cotinga.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeCotinga })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+  
+  // Marcações eufrasina
+  var iconeEufrasina = L.icon({
+    iconUrl: 'mar.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var eufrasina = [
+    {nome: "Eufrasina", lat: -25.4620, lng: -48.5749},
+]
+
+  eufrasina.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeEufrasina })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+ 
+
+  // Marcações piacaguera
+  var iconePiacaguera = L.icon({
+    iconUrl: 'mar.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var piacaguera = [
+    {nome: "Piaçaguera", lat: -25.4755, lng: -48.4769},
+]
+
+  piacaguera.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconePiacaguera })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+ 
+
+   // Marcações uba
+  var iconeUba= L.icon({
+    iconUrl: 'mar.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+   var uba = [
+    {nome: "Ponta do Ubá", lat: -25.4145, lng: -48.4212},
+]
+
+  uba.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeUba})
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+ 
+
+  // Marcações sao_miguel
+  var iconeMiguel = L.icon({
+    iconUrl: 'mar.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var sao_miguel = [
+    {nome: "São Miguel", lat: -25.4339, lng: -48.4483},
+]
+
+  sao_miguel.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeMiguel})
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+  
+
+
+  // Marcações mel
+  var iconeMel = L.icon({
+    iconUrl: 'mar.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var mel = [
+    {nome: "Ilha do Mel", lat: -25.5393, lng: -48.3060},
+]
+
+  mel.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeMel })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações baleia
+  var iconeBaleia = L.icon({
+    iconUrl: 'montanha.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var baleia = [
+    {nome: "Morro da Baleia", lat: -25.5126, lng: -48.3164},
+]
+
+  baleia.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeBaleia })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações conchas
+  var iconeConchas = L.icon({
+    iconUrl: 'montanha.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var conchas = [
+    {nome: "Morro das Conchas", lat: -25.5384, lng: -48.2909},
+]
+
+  conchas.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeConchas })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações sabao
+  var iconeSabao = L.icon({
+    iconUrl: 'montanha.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var sabao = [
+    {nome: "Morro do Sabão", lat: -25.5640, lng: -48.3030},
+]
+
+  sabao.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeSabao })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações quintilha
+  var iconeQuintilha = L.icon({
+    iconUrl: 'montanha.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var quintilha = [
+    {nome: "Cachoeira da Quintilha", lat: -25.6386, lng: -48.6151},
+]
+
+  quintilha.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeQuintilha })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações quintilha_cima
+  var iconeQuintilha_cima = L.icon({
+    iconUrl: 'montanha.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var quintilha_cima = [
+    {nome: "Cachoeira Quintilha de cima", lat: -25.6402, lng: -48.6208},
+]
+
+  quintilha_cima.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeQuintilha_cima })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações encantadas
+  var iconeEncantadas = L.icon({
+    iconUrl: 'mar.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var encantadas = [
+    {nome: "Praia de Encantadas", lat: -25.5670, lng: -48.3158},
+]
+
+  encantadas.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeEncantadas })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  //RESTAURANTES ****************
+
+
+  // Marcações ostra_bebada
+  var iconeOstra = L.icon({
+    iconUrl: 'restaurante.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var ostra_bebada = [
+    {nome: "A Ostra Bêbada", lat: -25.5139, lng: -48.4967},
+]
+
+  ostra_bebada.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeOstra})
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações casa_barreado
+  var iconeBarreado = L.icon({
+    iconUrl: 'restaurante.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var casa_barreado = [
+    {nome: "Casa do Barreado", lat: -25.5260, lng: -48.5126},
+]
+
+  casa_barreado.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeBarreado })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações danubio
+  var iconeDanubio = L.icon({
+    iconUrl: 'restaurante.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var danubio = [
+    {nome: "Restaurante Danúbio Azul", lat: -25.5186, lng: -48.5037},
+]
+
+  danubio.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeDanubio })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações orlas
+  var iconeOrlas = L.icon({
+    iconUrl: 'restaurante.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var orlas = [
+    {nome: "Orlas", lat: -25.5241, lng: -48.5067},
+]
+
+  orlas.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeOrlas })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  //HOTEIS ****************
+
+
+  // Marcações camboa
+  var iconeCamboa = L.icon({
+    iconUrl: 'hotel.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var camboa = [
+    {nome: "Hotel Camboa", lat: -25.5249, lng: -48.5120},
+]
+
+  camboa.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeCamboa })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+  // Marcações libano
+  var iconeLibano = L.icon({
+    iconUrl: 'hotel.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var libano = [
+    {nome: "Hotel Monte Líbano", lat: -25.5178, lng: -48.5080},
+]
+
+  libano.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeLibano })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+  // Marcações porty
+  var iconePorty = L.icon({
+    iconUrl: 'hotel.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var porty = [
+    {nome: "Porty Brasil Hotel", lat: -25.5185, lng: -48.5082},
+]
+
+  porty.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconePorty })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações ibis
+  var iconeIbis = L.icon({
+    iconUrl: 'hotel.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var ibis = [
+    {nome: "Hotel Ibis", lat: -25.5151, lng: -48.5019},
+]
+
+  ibis.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeIbis })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+  // Marcações pe_areia
+  var iconeAreia = L.icon({
+    iconUrl: 'hotel.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var pe_areia = [
+    {nome: "Pousada Pé na Areia", lat: -25.5682, lng: -48.3150},
+]
+
+  pe_areia.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeAreia })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+   // Marcações naturalis
+   var iconeNaturalis = L.icon({
+    iconUrl: 'hotel.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+   var naturalis = [
+    {nome: "Hotel e Pousada Naturalis", lat: -25.5490, lng: -48.5441},
+]
+
+  naturalis.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeNaturalis })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações asp
+  var iconeAsp = L.icon({
+    iconUrl: 'hotel.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var asp = [
+    {nome: "ASP Hospedaria", lat: -25.5152, lng: -48.5206},
+]
+
+  asp.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeAsp })
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+
+
+
+  // Marcações tekoah
+  var iconeTekoah = L.icon({
+    iconUrl: 'hotel.png', 
+    iconSize: [50, 50], 
+    iconAnchor: [16, 32], 
+    popupAnchor: [0, -32] 
+});
+
+  var tekoah = [
+    {nome: "Tekoah Pousada Ilha do Mel", lat: -25.5433, lng: -48.3019},
+]
+
+  tekoah.forEach(function(local) {
+    L.marker([local.lat, local.lng], { icon: iconeTekoah})
+     .addTo(map)
+     .bindPopup(`<b>${local.nome}</b>`);
+  });
+</script>
+
+<div class="legenda">
+  <div class="item"><div class="circulo turismo"></div>Pontos turísticos</div>
+  <div class="item"><div class="circulo restaurante"></div>Restaurantes</div>
+  <div class="item"><div class="circulo hotelaria"></div>Hotelaria</div>
+</div>
+
+</body>
+</html>
